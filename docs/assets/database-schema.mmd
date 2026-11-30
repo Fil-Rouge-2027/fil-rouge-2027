@@ -1,0 +1,105 @@
+---
+config:
+  theme: redux-color
+  look: neo
+  layout: hola
+---
+erDiagram
+	direction RL
+	user {
+		uuid id PK ""  
+		text name  ""  
+		text email UK ""  
+		text password_hash  ""  
+	}
+
+	search_history {
+		uuid id PK
+		uuid user_id FK
+		text query
+		jsonb filters
+		timestamptz searched_at
+	}
+
+	source_dataset {
+		text dataset_key PK ""  
+		text name  ""  
+		text publisher  ""  
+		text publisher_contact_email  ""  
+		text license  ""  
+		text url  ""  
+	}
+
+	favorite_hike {
+		uuid user_id PK,FK ""  
+		uuid hike_id PK,FK ""  
+		timestamptz saved_at  ""  
+	}
+
+	completed_hike {
+		uuid user_id PK,FK ""  
+		uuid hike_id PK,FK ""  
+		timestamptz completed_at  ""  
+	}
+
+	hike {
+		uuid id PK ""  
+		text name  ""  
+		text description  ""  
+		text detailed_description  ""  
+		text directions  ""  
+		hike_activity activity  ""  
+		hike_route_type route_type  ""  
+		text departure_name  ""  
+		text arrival_name  ""  
+		text municipality_names  ""  
+		text municipality_insee_codes  ""  
+		int distance_m  ""  
+		int duration_minutes  ""  
+		text waymarking  ""  
+		hike_difficulty difficulty  ""  
+		text source_difficulty  ""  
+		int max_elevation_m  ""  
+		int min_elevation_m  ""  
+		int elevation_gain_m  ""  
+		int elevation_loss_m  ""  
+		text themes  ""  
+		text recommendations  ""  
+		text accessibility_notes  ""  
+		text road_access  ""  
+		text public_transport  ""  
+		text parking_info  ""  
+		geometry parking_location  ""  
+		jsonb media  ""  
+		text surface_types  ""  
+		geometry route  ""  
+		boolean pdipr_registered  ""  
+		date pdipr_registration_date  ""  
+		text source_dataset FK ""  
+		text source_id  ""  
+		uuid source_uuid  ""  
+		text producer  ""  
+		text source_url  ""  
+		bigint osm_relation_id  ""  
+		text parent_source_id  ""  
+		date source_created_date  ""  
+		date source_updated_date  ""  
+	}
+
+	hike_media {
+		uuid id PK ""  
+		uuid hike_id FK ""  
+		text url  ""  
+		text thumbnail_url  ""  
+		text caption  ""  
+		text author  ""  
+		text license  ""  
+	}
+
+	user||..o{search_history:"has"
+	user||--o{favorite_hike:"saves"
+	hike||--o{favorite_hike:"is saved in"
+	user||--o{completed_hike:"logs"
+	hike||--o{completed_hike:"is logged in"
+	source_dataset||..o{hike:"supplies"
+	hike||..o{hike_media:"has"
