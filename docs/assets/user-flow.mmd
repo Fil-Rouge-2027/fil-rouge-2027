@@ -1,0 +1,24 @@
+---
+config:
+  theme: redux-color
+---
+flowchart TD
+  home([Home]) ==>|Search by city, mountain range, or region| explore[Explore results on the map]
+  explore --> filters(Filter by difficulty, distance, duration, elevation gain, or theme)
+  filters -->|Apply filters| explore
+  explore ==>|Select a hike| preview[Hike preview]
+  preview ==>|Open details| details[Hike details]
+  explore -->|Select hikes to compare| compare[Side-by-side comparison]
+  compare -->|Open a hike| details
+  compare & details -.->|Back to results| explore
+
+  home --> auth(Sign up or log in)
+  home -->|Already signed in| account[Account and profile]
+  auth --> account
+  account --> history[Search history]
+  history -.->|Repeat a search| explore
+
+  details -->|Save when signed in| save{Choose a list}
+  save --> favorites[Favorites]
+  save --> todo[To do list]
+  account -->|View or remove hikes| favorites & todo

@@ -35,6 +35,13 @@ This section defines what's to be shipped in the MVP and what is deferred, based
 - View recently viewed hikes and saved selection history.
 - Get personalized hike suggestions.
 
+## User flow
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/user-flow.png">
+  <img src="./assets/user-flow-dark.png">
+</picture>
+
 ## Data model
 
 The proposed model uses [PostgreSQL](https://www.postgresql.org/docs/) with [PostGIS](https://postgis.net/documentation/) to store hike routes and parking locations.
