@@ -1,0 +1,159 @@
+Project hike_finder {
+  database_type: 'PostgreSQL'
+  Note: 'Requires PostgreSQL 18 for uuid7() and the PostGIS extension for route geometry.'
+}
+
+Enum hike_difficulty {
+  very_easy
+  easy
+  moderate
+  hard
+  very_hard
+}
+
+Enum hike_route_type {
+  loop
+  out_and_back
+  point_to_point
+  multi_stage
+  stage
+}
+
+Enum hike_activity {
+  hiking
+  trail_running
+  mountain_biking
+  road_cycling
+  gravel_cycling
+  horseback_riding
+  cross_country_skiing
+  ski_touring
+  snowshoeing
+  other
+}
+
+Table "user" {
+  "id" uuid [pk, default: `uuid7()`]
+  "name" text [not null]
+  "email" text [not null, unique, note: 'Normalize to lowercase before storing.']
+  "password_hash" text [not null]
+}
+
+Table search_history {
+  id uuid [pk, default: `uuid7()`]
+  user_id uuid [not null]
+  query text [note: 'NULL for searches that only use filters.']
+  filters jsonb [not null, default: '{}']
+  searched_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (user_id, searched_at)
+  }
+}
+
+Table "source_dataset" {
+  "dataset_key" text [pk, note: 'Stable identifier for the original dataset.']
+  "name" text [not null]
+  "publisher" text
+  "publisher_contact_email" text [note: 'Contact email for the organization that publishes the dataset.']
+  "license" text [note: 'Reuse license for the dataset.']
+  "url" text [note: 'URL of the original dataset.']
+
+  Note: 'Records the datasets from which hikes were imported'
+}
+
+Table favorite_hike {
+  user_id uuid [not null]
+  hike_id uuid [not null]
+  saved_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (user_id, hike_id) [pk]
+    hike_id
+  }
+}
+
+Table completed_hike {
+  user_id uuid [not null]
+  hike_id uuid [not null]
+  completed_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (user_id, hike_id) [pk]
+    hike_id
+  }
+}
+
+Table "hike" {
+  "id" uuid [pk, default: `uuid7()`]
+  "name" text [not null, note: 'Name of the route.']
+  "description" text [note: 'Short plain-text summary of the route. Strip HTML from the source teaser.']
+  "detailed_description" text [note: 'Full overview of the route, including its scenery, heritage, and character.']
+  "directions" text [not null, note: 'Detailed step-by-step directions for following the route.']
+  "activity" hike_activity [not null, note: 'Activity the route is intended for.']
+  "route_type" hike_route_type [note: 'Route classification based on its departure and arrival points, including individual stages.']
+  "departure_name" text [not null, note: 'Name of the starting point.']
+  "arrival_name" text [not null, note: 'Name of the finishing point.']
+  "municipality_names" text [note: 'Names of municipalities the route passes through, as listed in the source.']
+  "municipality_insee_codes" text [note: 'INSEE codes of municipalities the route passes through. Keep as text to preserve leading zeros and letters.']
+  "distance_m" integer [not null, note: 'Route length in meters, rounded to a whole meter. Calculate from the route if missing.']
+  "duration_minutes" integer [note: 'Estimated duration in minutes. Convert source hours to minutes and leave unknown durations NULL.']
+  "waymarking" text [note: 'Trail markings used along the route.']
+  "difficulty" hike_difficulty [note: 'Normalized difficulty rating used by the app.']
+  "source_difficulty" text [note: 'Original difficulty label on the source scale, which typically considers length, elevation change, and technical difficulty.']
+  "max_elevation_m" integer [note: 'Highest elevation along the route, in meters.']
+  "min_elevation_m" integer [note: 'Lowest elevation along the route, in meters.']
+  "elevation_gain_m" integer [note: 'Total ascent along the route, in meters.']
+  "elevation_loss_m" integer [note: 'Total descent along the route, in meters, stored as a positive magnitude.']
+  "themes" text [note: 'Themes or keywords associated with the route.']
+  "recommendations" text [note: 'Advice about difficult sections, safety, hazards, and required equipment.']
+  "accessibility_notes" text [note: 'Accessibility information for visitors with specific needs. NULL means unknown.']
+  "road_access" text [note: 'Directions for reaching the route by road.']
+  "public_transport" text [note: 'Information on reaching the route by public transport.']
+  "parking_info" text [note: 'Information about parking for the route.']
+  "parking_location" "geometry(point,4326)" [note: 'Parking location in WGS 84. Parse the source WKT point during import.']
+  "media" jsonb [note: 'Array of media objects with English keys: media_type, url, title, author, license, and caption when provided. Types: image, video, text, audio, pdf, other.']
+  "surface_types" text [note: 'Types of surface along the route, such as asphalt or dirt.']
+  "route" "geometry(multilinestring,4326)" [not null, note: 'Route geometry in WGS 84, 2D. Drop Z and wrap single lines during import.']
+  "pdipr_registered" boolean [note: 'Whether the route is listed in the departmental walking and hiking route plan (PDIPR).']
+  "pdipr_registration_date" date [note: 'Date the route was added to the PDIPR.']
+  "source_dataset" text [not null, note: 'Stable key for the original dataset, even when several sources are merged into one export.']
+  "source_id" text [not null, note: 'Local identifier of the route in the source database.']
+  "source_uuid" uuid [note: 'Optional UUID supplied by the source, separate from the app ID and the local source ID.']
+  "producer" text [not null, note: 'Organization or organizations that produced the route.']
+  "source_url" text [note: 'URL of the original route page.']
+  "osm_relation_id" bigint [note: 'ID of the corresponding OpenStreetMap relation.']
+  "parent_source_id" text [note: 'Local ID of the parent route in the same source dataset. The parent contains the individual stages.']
+  "source_created_date" date [note: 'Date the route was created in the source database.']
+  "source_updated_date" date [note: 'Date the route was last modified in the source database.']
+
+  Indexes {
+    (source_dataset, source_id) [unique]
+  }
+
+  Note: 'Based on the French hiking route data standard (schema_randonnee v1.1.0). Deduplicate records by their source dataset and local ID. CD04 PDIPR trail segments are not complete routes.'
+}
+
+Table hike_media {
+  id uuid [pk, default: `uuid7()`]
+  hike_id uuid [not null]
+  url text [not null, note: 'Url of the full-size image']
+  thumbnail_url text [note: 'Url of the smaller preview image']
+  caption text
+  author text
+  license text
+  indexes {
+    (hike_id, url) [unique]
+  }
+}
+
+Ref: hike.source_dataset > source_dataset.dataset_key
+Ref: hike_media.hike_id > hike.id [delete: cascade]
+Ref: favorite_hike.user_id > "user".id [delete: cascade]
+Ref: favorite_hike.hike_id > hike.id [delete: cascade]
+Ref: completed_hike.user_id > "user".id [delete: cascade]
+Ref: completed_hike.hike_id > hike.id [delete: cascade]
+Ref: search_history.user_id > "user".id [delete: cascade]
+
+// Before applying exported SQL: CREATE EXTENSION IF NOT EXISTS postgis;
+// After creating hike: CREATE INDEX hike_route_gist_idx ON hike USING gist (route);
