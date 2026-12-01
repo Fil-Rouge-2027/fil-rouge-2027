@@ -55,4 +55,4 @@ The proposed model uses [PostgreSQL](https://www.postgresql.org/docs/) with [Pos
   <img src="./assets/database-schema-dark.png">
 </picture>
 
-See the [DBML schema](./assets/database-schema.dbml) for the fields, types, constraints and indexes.
+See the [DBML diagram](https://dbdocs.io/embed/7f1006c844da68865946184cfa5b990d/9d025f368af04cdc9691f6b96e4535e1) for the fields, types, constraints and indexes.
