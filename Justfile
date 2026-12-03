@@ -8,8 +8,8 @@ dev-up:
 dev-down:
     docker compose down
 
-dev-reset:
-    docker compose down -v && docker compose up -d --build
+# Delete local data, restart Compose, and apply migrations.
+dev-reset: dev-destroy dev-up
 
 dev-restart:
     docker compose restart
