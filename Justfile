@@ -19,6 +19,30 @@ dev-destroy:
 
 # Database
 
+# Generate migration files on the host. Extra arguments go to Drizzle Kit.
+[positional-arguments]
+db-generate *args:
+    pnpm db:generate "$@"
+
+db-migrate:
+    docker compose exec -T app pnpm db:migrate
+
+# Sync the schema directly, for local experiments only.
+db-push:
+    docker compose exec app pnpm db:push
+
+# Write a local database backup to stdout: just db-dump > ~/fil-rouge.dump
+db-dump:
+    @docker compose exec -T db sh -ec 'exec pg_dump -Fc -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+
+# Run Drizzle Studio on the host.
+db-studio:
+    pnpm db:studio
+
+# Run Rainfrog tui in the terminal.
+db-tui:
+    rainfrog --url "$DATABASE_URL"
+
 [no-cd]
 pgcli database="":
     #!/usr/bin/env bash
