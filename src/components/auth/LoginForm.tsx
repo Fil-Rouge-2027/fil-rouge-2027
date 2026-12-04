@@ -43,7 +43,7 @@ export default function LoginForm() {
 	return (
 		<form method="post" onSubmit={handleSubmit} className="w-full max-w-sm">
 			<fieldset disabled={!hydrated || isLoading} className="space-y-4">
-				<h1 className="text-center text-2xl font-bold">
+				<h1 className="text-center font-bold text-2xl">
 					Login to your account
 				</h1>
 
@@ -69,7 +69,7 @@ export default function LoginForm() {
 					/>
 				</div>
 
-				<p role="alert" className="text-sm text-destructive">
+				<p role="alert" className="text-destructive text-sm">
 					{error}
 				</p>
 
