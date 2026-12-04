@@ -1,9 +1,12 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
+import RegisterForm from "../components/auth/RegisterForm";
 
-export const Route = createFileRoute('/register')({
-  component: RouteComponent,
-})
+export const Route = createFileRoute("/register")({ component: RegisterPage });
 
-function RouteComponent() {
-  return <div>Hello "/register"!</div>
+function RegisterPage() {
+	return (
+		<main className="flex min-h-screen items-center justify-center px-4">
+			<RegisterForm />
+		</main>
+	);
 }
