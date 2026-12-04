@@ -462,3 +462,24 @@ a {
   }
 }
 
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+}
+
+:root {
+  --primary: #0b7a3e;
+  --primary-foreground: #ffffff;
+  --destructive: #b42318;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #0b7a3e;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+}
