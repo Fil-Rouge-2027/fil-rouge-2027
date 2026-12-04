@@ -30,6 +30,7 @@ export const Route = createRootRoute({
 		],
 	}),
 	shellComponent: RootDocument,
+	notFoundComponent: NotFound,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -58,5 +59,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<Scripts />
 			</body>
 		</html>
+	);
+}
+
+function NotFound() {
+	return (
+		<main className="page-wrap px-4 py-12 text-center">
+			<h1 className="text-2xl font-bold">Page not found</h1>
+			<p className="mt-2 text-muted-foreground">
+				The page you are looking for does not exist.
+			</p>
+		</main>
 	);
 }
