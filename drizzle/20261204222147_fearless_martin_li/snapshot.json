@@ -1,0 +1,1951 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "844050d7-d498-465e-abf0-2025c53a2495",
+  "prevIds": [
+    "682d62d8-5d0d-48e3-81b1-34154bffcb03"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "hike_activity"
+      ],
+      "writes": [
+        "s|enum|public.hike_activity",
+        "n|enum|public.hike_activity",
+        "e|enum|public.hike_activity",
+        "n|type|public.hike_activity"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "hike_difficulty"
+      ],
+      "writes": [
+        "s|enum|public.hike_difficulty",
+        "n|enum|public.hike_difficulty",
+        "e|enum|public.hike_difficulty",
+        "n|type|public.hike_difficulty"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "hike_route_type"
+      ],
+      "writes": [
+        "s|enum|public.hike_route_type",
+        "n|enum|public.hike_route_type",
+        "e|enum|public.hike_route_type",
+        "n|type|public.hike_route_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "completed_hikes"
+      ],
+      "writes": [
+        "s|tbl|public.completed_hikes",
+        "n|tbl|public.completed_hikes",
+        "e|tbl|public.completed_hikes",
+        "n|rel|public.completed_hikes",
+        "n|type|public.completed_hikes",
+        "n|rel|public.completed_hikes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "favorite_hikes"
+      ],
+      "writes": [
+        "s|tbl|public.favorite_hikes",
+        "n|tbl|public.favorite_hikes",
+        "e|tbl|public.favorite_hikes",
+        "n|rel|public.favorite_hikes",
+        "n|type|public.favorite_hikes",
+        "n|rel|public.favorite_hikes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "hike_media"
+      ],
+      "writes": [
+        "s|tbl|public.hike_media",
+        "n|tbl|public.hike_media",
+        "e|tbl|public.hike_media",
+        "n|rel|public.hike_media",
+        "n|type|public.hike_media",
+        "n|rel|public.hike_media_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "hikes"
+      ],
+      "writes": [
+        "s|tbl|public.hikes",
+        "n|tbl|public.hikes",
+        "e|tbl|public.hikes",
+        "n|rel|public.hikes",
+        "n|type|public.hikes",
+        "n|rel|public.hikes_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.hike_activity",
+        "n|enum|public.hike_route_type",
+        "n|enum|public.hike_difficulty"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "searches"
+      ],
+      "writes": [
+        "s|tbl|public.searches",
+        "n|tbl|public.searches",
+        "e|tbl|public.searches",
+        "n|rel|public.searches",
+        "n|type|public.searches",
+        "n|rel|public.searches_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "source_datasets"
+      ],
+      "writes": [
+        "s|tbl|public.source_datasets",
+        "n|tbl|public.source_datasets",
+        "e|tbl|public.source_datasets",
+        "n|rel|public.source_datasets",
+        "n|type|public.source_datasets",
+        "n|rel|public.source_datasets_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "user_created_at"
+      ],
+      "writes": [
+        "s|col|public.users.user_created_at",
+        "n|col|public.users.user_created_at",
+        "e|col|public.users.user_created_at"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "completed_hikes",
+        "completed_hikes_hike_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.completed_hikes_hike_id_idx",
+        "n|idx|public.completed_hikes_hike_id_idx",
+        "e|idx|public.completed_hikes_hike_id_idx",
+        "n|rel|public.completed_hikes_hike_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.completed_hikes",
+        "n|sch|public",
+        "n|col|public.completed_hikes.hike_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "favorite_hikes",
+        "favorite_hikes_hike_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.favorite_hikes_hike_id_idx",
+        "n|idx|public.favorite_hikes_hike_id_idx",
+        "e|idx|public.favorite_hikes_hike_id_idx",
+        "n|rel|public.favorite_hikes_hike_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.favorite_hikes",
+        "n|sch|public",
+        "n|col|public.favorite_hikes.hike_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "hike_media",
+        "hike_media_hike_id_url_idx"
+      ],
+      "writes": [
+        "s|idx|public.hike_media_hike_id_url_idx",
+        "n|idx|public.hike_media_hike_id_url_idx",
+        "e|idx|public.hike_media_hike_id_url_idx",
+        "n|rel|public.hike_media_hike_id_url_idx"
+      ],
+      "reads": [
+        "n|tbl|public.hike_media",
+        "n|sch|public",
+        "n|col|public.hike_media.hike_id",
+        "n|col|public.hike_media.url"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "hikes",
+        "hike_source_dataset_source_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.hike_source_dataset_source_id_idx",
+        "n|idx|public.hike_source_dataset_source_id_idx",
+        "e|idx|public.hike_source_dataset_source_id_idx",
+        "n|rel|public.hike_source_dataset_source_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.hikes",
+        "n|sch|public",
+        "n|col|public.hikes.source_dataset",
+        "n|col|public.hikes.source_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "searches",
+        "searches_user_id_searched_at"
+      ],
+      "writes": [
+        "s|idx|public.searches_user_id_searched_at",
+        "n|idx|public.searches_user_id_searched_at",
+        "e|idx|public.searches_user_id_searched_at",
+        "n|rel|public.searches_user_id_searched_at"
+      ],
+      "reads": [
+        "n|tbl|public.searches",
+        "n|sch|public",
+        "n|col|public.searches.user_id",
+        "n|col|public.searches.searched_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "completed_hikes"
+      ],
+      "writes": [
+        "s|fk|public.completed_hikes.completed_hikes_user_id_users_user_id_fkey",
+        "n|fk|public.completed_hikes.completed_hikes_user_id_users_user_id_fkey",
+        "e|fk|public.completed_hikes.completed_hikes_user_id_users_user_id_fkey",
+        "n|con|public.completed_hikes.completed_hikes_user_id_users_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.completed_hikes",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.completed_hikes.user_id",
+        "n|col|public.users.user_id",
+        "e|uniqueness|public.users.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "completed_hikes"
+      ],
+      "writes": [
+        "s|fk|public.completed_hikes.completed_hikes_hike_id_hikes_id_fkey",
+        "n|fk|public.completed_hikes.completed_hikes_hike_id_hikes_id_fkey",
+        "e|fk|public.completed_hikes.completed_hikes_hike_id_hikes_id_fkey",
+        "n|con|public.completed_hikes.completed_hikes_hike_id_hikes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.completed_hikes",
+        "n|sch|public",
+        "n|tbl|public.hikes",
+        "n|sch|public",
+        "n|col|public.completed_hikes.hike_id",
+        "n|col|public.hikes.id",
+        "e|uniqueness|public.hikes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "favorite_hikes"
+      ],
+      "writes": [
+        "s|fk|public.favorite_hikes.favorite_hikes_user_id_users_user_id_fkey",
+        "n|fk|public.favorite_hikes.favorite_hikes_user_id_users_user_id_fkey",
+        "e|fk|public.favorite_hikes.favorite_hikes_user_id_users_user_id_fkey",
+        "n|con|public.favorite_hikes.favorite_hikes_user_id_users_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.favorite_hikes",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.favorite_hikes.user_id",
+        "n|col|public.users.user_id",
+        "e|uniqueness|public.users.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "favorite_hikes"
+      ],
+      "writes": [
+        "s|fk|public.favorite_hikes.favorite_hikes_hike_id_hikes_id_fkey",
+        "n|fk|public.favorite_hikes.favorite_hikes_hike_id_hikes_id_fkey",
+        "e|fk|public.favorite_hikes.favorite_hikes_hike_id_hikes_id_fkey",
+        "n|con|public.favorite_hikes.favorite_hikes_hike_id_hikes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.favorite_hikes",
+        "n|sch|public",
+        "n|tbl|public.hikes",
+        "n|sch|public",
+        "n|col|public.favorite_hikes.hike_id",
+        "n|col|public.hikes.id",
+        "e|uniqueness|public.hikes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "hike_media"
+      ],
+      "writes": [
+        "s|fk|public.hike_media.hike_media_hike_id_hikes_id_fkey",
+        "n|fk|public.hike_media.hike_media_hike_id_hikes_id_fkey",
+        "e|fk|public.hike_media.hike_media_hike_id_hikes_id_fkey",
+        "n|con|public.hike_media.hike_media_hike_id_hikes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.hike_media",
+        "n|sch|public",
+        "n|tbl|public.hikes",
+        "n|sch|public",
+        "n|col|public.hike_media.hike_id",
+        "n|col|public.hikes.id",
+        "e|uniqueness|public.hikes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "hikes"
+      ],
+      "writes": [
+        "s|fk|public.hikes.hikes_source_dataset_source_datasets_dataset_key_fkey",
+        "n|fk|public.hikes.hikes_source_dataset_source_datasets_dataset_key_fkey",
+        "e|fk|public.hikes.hikes_source_dataset_source_datasets_dataset_key_fkey",
+        "n|con|public.hikes.hikes_source_dataset_source_datasets_dataset_key_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.hikes",
+        "n|sch|public",
+        "n|tbl|public.source_datasets",
+        "n|sch|public",
+        "n|col|public.hikes.source_dataset",
+        "n|col|public.source_datasets.dataset_key",
+        "e|uniqueness|public.source_datasets.dataset_key"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "searches"
+      ],
+      "writes": [
+        "s|fk|public.searches.searches_user_id_users_user_id_fkey",
+        "n|fk|public.searches.searches_user_id_users_user_id_fkey",
+        "e|fk|public.searches.searches_user_id_users_user_id_fkey",
+        "n|con|public.searches.searches_user_id_users_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.searches",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.searches.user_id",
+        "n|col|public.users.user_id",
+        "e|uniqueness|public.users.user_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "completed_hikes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "favorite_hikes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "hike_media",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "hikes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "searches",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "source_datasets",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "hike_activity",
+        "values": [
+          "hiking",
+          "trail_running",
+          "mountain_biking",
+          "road_cycling",
+          "gravel_cycling",
+          "horseback_riding",
+          "cross_country_skiing",
+          "ski_touring",
+          "snowshoeing",
+          "other"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "hike_difficulty",
+        "values": [
+          "very_easy",
+          "easy",
+          "moderate",
+          "hard",
+          "very_hard"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "hike_route_type",
+        "values": [
+          "loop",
+          "out_and_back",
+          "point_to_point",
+          "multi_stage",
+          "stage"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "completed_hikes",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "completed_hikes",
+        "name": "hike_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "completed_hikes",
+        "name": "completed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "favorite_hikes",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "favorite_hikes",
+        "name": "hike_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "favorite_hikes",
+        "name": "saved_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "hike_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "thumbnail_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "caption",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "author",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "license",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "detailed_description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "directions",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "activity",
+        "type": "hike_activity",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "route_type",
+        "type": "hike_route_type",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "departure_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "arrival_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "municipality_names",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "municipality_insee_codes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "distance_m",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "duration_minutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "waymarking",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "difficulty",
+        "type": "hike_difficulty",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "source_difficulty",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "max_elevation_m",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "min_elevation_m",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "elevation_gain_m",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "elevation_loss_m",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "themes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "recommendations",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "accessibility_notes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "road_access",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "public_transport",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "parking_info",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "parking_location",
+        "type": "geometry(point,4326)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "surface_types",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "route",
+        "type": "geometry(MultiLineString,4326)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "pdipr_registered",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "pdipr_registration_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "source_dataset",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "source_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "source_uuid",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "producer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "source_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "osm_relation_id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "parent_source_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "source_created_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "source_updated_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "query",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "filters",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "searched_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "source_datasets",
+        "name": "dataset_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "source_datasets",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "source_datasets",
+        "name": "publisher",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "source_datasets",
+        "name": "publisher_contact_email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "source_datasets",
+        "name": "license",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "source_datasets",
+        "name": "url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "completed_hikes",
+        "name": "completed_hikes_hike_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "hike_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "favorite_hikes",
+        "name": "favorite_hikes_hike_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "hike_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "hike_media_hike_id_url_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "hike_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "url",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "hike_source_dataset_source_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "source_dataset",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "source_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "searches_user_id_searched_at",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "searched_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "completed_hikes",
+        "name": "completed_hikes_user_id_users_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "user_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "completed_hikes",
+        "name": "completed_hikes_hike_id_hikes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "hike_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "hikes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "favorite_hikes",
+        "name": "favorite_hikes_user_id_users_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "user_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "favorite_hikes",
+        "name": "favorite_hikes_hike_id_hikes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "hike_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "hikes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "hike_media_hike_id_hikes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "hike_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "hikes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "hikes_source_dataset_source_datasets_dataset_key_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "source_dataset"
+        ],
+        "schemaTo": "public",
+        "tableTo": "source_datasets",
+        "columnsTo": [
+          "dataset_key"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "searches_user_id_users_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "user_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "completed_hikes",
+        "name": "completed_hikes_pkey",
+        "columns": [
+          "user_id",
+          "hike_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "favorite_hikes",
+        "name": "favorite_hikes_pkey",
+        "columns": [
+          "user_id",
+          "hike_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hike_media",
+        "name": "hike_media_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "hikes",
+        "name": "hikes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "searches",
+        "name": "searches_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "source_datasets",
+        "name": "source_datasets_pkey",
+        "columns": [
+          "dataset_key"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"users\",\"user_created_at\"]"
+    }
+  ]
+}

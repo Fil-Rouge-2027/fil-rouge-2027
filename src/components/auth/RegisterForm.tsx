@@ -90,13 +90,13 @@ export default function RegisterForm() {
 							aria-describedby="password-hint"
 							required
 						/>
-						<p id="password-hint" className="text-xs text-muted-foreground">
+						<p id="password-hint" className="text-muted-foreground text-xs">
 							At least 12 characters.
 						</p>
 					</div>
 				</div>
 
-				<p role="alert" className="text-sm text-destructive">
+				<p role="alert" className="text-destructive text-sm">
 					{error}
 				</p>
 
@@ -104,7 +104,7 @@ export default function RegisterForm() {
 					{isLoading ? "Creating account..." : "Create Account"}
 				</Button>
 
-				<p className="text-center text-xs text-muted-foreground">
+				<p className="text-center text-muted-foreground text-xs">
 					By clicking continue, you agree to our Terms of Service and Privacy
 					Policy.
 				</p>

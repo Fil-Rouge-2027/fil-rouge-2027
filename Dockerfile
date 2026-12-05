@@ -11,4 +11,4 @@ COPY . .
 
 EXPOSE 3000
 
-CMD ["pnpm", "run", "dev", "--host", "0.0.0.0"]
+CMD ["sh", "-c", "pnpm run db:migrate && exec pnpm run dev --host 0.0.0.0"]
