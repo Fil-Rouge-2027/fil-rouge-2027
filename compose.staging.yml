@@ -1,0 +1,51 @@
+name: fil-rouge-staging
+
+services:
+  app:
+    image: &staging-image ${STAGING_IMAGE:-ghcr.io/fil-rouge-2027/fil-rouge-2027:staging-test}
+    init: true
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: &database-url "postgresql://postgres:${POSTGRES_PASSWORD:?Set a URL-safe POSTGRES_PASSWORD}@db:5432/fil_rouge_2027"
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET}
+    ports:
+      - "127.0.0.1:${STAGING_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Temporary container for running the drizzle migration
+  migrate:
+    profiles: [tools]
+    image: *staging-image
+    command: ["pnpm", "run", "db:migrate"]
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgis/postgis:18-3.6
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fil_rouge_2027
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a URL-safe POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
+
