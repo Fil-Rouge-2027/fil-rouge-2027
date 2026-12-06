@@ -1,5 +1,4 @@
-
-name: Continuous Integration - TanStack Start
+name: Verify
 
 on:
   push:
@@ -12,8 +11,9 @@ on:
 
 jobs:
   integration:
-    name: Application Verification
+    name: App verifications
     runs-on: ubuntu-latest
+
 
     steps:
       - name: Checkout source code
@@ -34,5 +34,5 @@ jobs:
       - name: Check code quality with Biome
         run: pnpm check
 
-      - name: Build TanStack Start application
+      - name: Check application build
         run: pnpm build
