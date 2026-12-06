@@ -16,6 +16,20 @@ jobs:
     name: App verifications
     runs-on: ubuntu-latest
 
+    services:
+      db:
+        image: postgis/postgis:18-3.6
+        env:
+          POSTGRES_DB: fil_rouge_ci
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_password
+        ports:
+          - "5432/tcp"
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d fil_rouge_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - name: Checkout source code
@@ -35,6 +49,14 @@ jobs:
 
       - name: Check code quality with Biome
         run: pnpm check
+
+      - name: Check for typescript errors
+        run: pnpm exec tsc --noEmit
+
+      - name: Check database migrations
+        env:
+          DATABASE_URL: "postgresql://postgres:ci_password@127.0.0.1:${{ job.services.db.ports['5432'] }}/fil_rouge_ci"
+        run: pnpm db:migrate
 
       - name: Check application build
         run: pnpm build
