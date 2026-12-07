@@ -6,7 +6,7 @@ on:
       - ci/staging-deploy
 
 concurrency:
-  group: staging-test
+  group: staging
   cancel-in-progress: true
 
 permissions:
@@ -17,6 +17,7 @@ jobs:
     uses: ./.github/workflows/verify.yml
 
   publish:
+    name: Publish docker image
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -36,3 +37,39 @@ jobs:
           printf '%s' "$GHCR_TOKEN" |
             docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           docker push "$image"
+
+  deploy:
+    name: Deploy app on VPS
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Join Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+
+      - name: Trigger deploy on the VPS over SSH
+        env:
+          SSH_HOST: ${{ vars.STAGING_SSH_HOST }}
+          SSH_KEY: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ vars.STAGING_SSH_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$dir/known_hosts"
+
+          ssh -i "$dir/key" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$dir/known_hosts" \
+            "fil-rouge-2027-deploy@$SSH_HOST" \
+            'sudo -n /usr/bin/systemctl start fil-rouge-staging-update.service'
