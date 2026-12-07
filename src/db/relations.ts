@@ -18,7 +18,7 @@ export const relations = defineRelations(schema, (r) => ({
 			to: r.hikeMedia.hikeId,
 		}),
 		sourceDataset: r.one.sourceDatasets({
-			from: r.hikes.sourceDataset,
+			from: r.hikes.sourceDatasetKey,
 			to: r.sourceDatasets.datasetKey,
 		}),
 	},
@@ -49,7 +49,7 @@ export const relations = defineRelations(schema, (r) => ({
 	sourceDatasets: {
 		hikes: r.many.hikes({
 			from: r.sourceDatasets.datasetKey,
-			to: r.hikes.sourceDataset,
+			to: r.hikes.sourceDatasetKey,
 		}),
 	},
 }));

@@ -1,0 +1,1 @@
+ALTER TABLE "hikes" RENAME COLUMN "source_dataset" TO "source_dataset_key";

@@ -115,7 +115,7 @@ export const hikes = pgTable(
 		route: multiLineString().notNull(),
 		pdiprRegistered: boolean(),
 		pdiprRegistrationDate: date(),
-		sourceDataset: text()
+		sourceDatasetKey: text()
 			.notNull()
 			.references(() => sourceDatasets.datasetKey),
 		sourceId: text().notNull(),
@@ -131,7 +131,7 @@ export const hikes = pgTable(
 	(table) => [
 		// Prevents hikes from duplicating on re-imports
 		uniqueIndex("hike_source_dataset_source_id_idx").on(
-			table.sourceDataset,
+			table.sourceDatasetKey,
 			table.sourceId,
 		),
 	],

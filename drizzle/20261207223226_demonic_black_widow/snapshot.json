@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4b576f98-1a8a-4abc-9772-378ddf23bc41",
+  "prevIds": [
+    "844050d7-d498-465e-abf0-2025c53a2495"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "hikes",
+        "source_dataset"
+      ],
+      "writes": [
+        "s|col|public.hikes.source_dataset",
+        "n|col|public.hikes.source_dataset",
+        "s|col|public.hikes.source_dataset_key",
+        "n|col|public.hikes.source_dataset_key"
+      ],
+      "reads": [
+        "n|tbl|public.hikes",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"hikes\",\"source_dataset\"]",
+      "set": {
+        "name": "source_dataset_key"
+      }
+    }
+  ]
+}
