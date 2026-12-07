@@ -7,7 +7,7 @@ compose() {
     docker compose --env-file .env.staging -f compose.staging.yml "$@"
 }
 
-export STAGING_IMAGE="${STAGING_IMAGE:-ghcr.io/fil-rouge-2027/fil-rouge-2027:staging-test}"
+export STAGING_IMAGE="${STAGING_IMAGE:-ghcr.io/fil-rouge-2027/fil-rouge-2027:staging}"
 compose pull app
 
 # Pin the pulled image so migration and startup use the same release.

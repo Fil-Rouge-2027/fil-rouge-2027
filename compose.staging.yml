@@ -2,7 +2,7 @@ name: fil-rouge-staging
 
 services:
   app:
-    image: &staging-image ${STAGING_IMAGE:-ghcr.io/fil-rouge-2027/fil-rouge-2027:staging-test}
+    image: &staging-image ${STAGING_IMAGE:-ghcr.io/fil-rouge-2027/fil-rouge-2027:staging}
     init: true
     restart: unless-stopped
     environment:
@@ -48,4 +48,3 @@ services:
 
 volumes:
   postgres_data:
-
